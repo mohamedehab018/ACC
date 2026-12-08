@@ -1,11 +1,8 @@
-/* ==========================================================================
-   Base Styles, CSS Reset, Google Fonts & Global Utilities
-   Zero hardcoded colors — all colors reference css/theme.css variables.
-   ========================================================================== */
+/* Shared resets, typography, layout and accessibility styles. */
 
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display+SC:wght@400&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display+SC:wght@400&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap");
 
-/* 1. Modern CSS Reset */
+/* Reset */
 *,
 *::before,
 *::after {
@@ -64,7 +61,7 @@ a {
   text-decoration: none;
 }
 
-/* 2. Global Page & Typography Defaults */
+/* Page typography */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -72,7 +69,7 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-page-sides);
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
@@ -101,7 +98,7 @@ h6 {
   text-transform: uppercase;
 }
 
-/* 3. Global Containers */
+/* Containers */
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + var(--container-padding) * 2);
@@ -113,9 +110,10 @@ h6 {
   width: var(--page-width);
   max-width: 100%;
   margin-inline: auto;
+  background-color: var(--bg-primary);
 }
 
-/* 4. Accessibility & Focus States */
+/* Accessibility */
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
@@ -133,13 +131,15 @@ h6 {
   border: 0;
 }
 
-/* 5. Shared Interactive States (used by js/main.js) */
+/* Shared interactions */
 body.no-scroll {
   overflow: hidden;
 }
 
 .nav-link {
-  transition: color var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 .nav-link.active {
@@ -147,7 +147,7 @@ body.no-scroll {
   font-weight: 600;
 }
 
-/* Scroll-Reveal Animations */
+/* Scroll reveal */
 .reveal,
 [data-reveal] {
   opacity: 0;
@@ -164,7 +164,7 @@ body.no-scroll {
   transform: translateY(0);
 }
 
-/* Reduced Motion Respect */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
