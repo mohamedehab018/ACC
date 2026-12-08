@@ -122,6 +122,7 @@ html[data-theme="dark"] {
   --btn-primary-bg: #FFFFFF;
   --btn-primary-text: #000000;
   --btn-primary-hover: #ECECEC;
+  --btn-hero-bg: #FFC964;
 
   /* Borders & Indicators */
   --border-color: #EAEAEA;
