@@ -1,0 +1,254 @@
+/* Landing hero and reservation popover. The frame is 1280 x 785. */
+
+.hero-wrap {
+  position: relative;
+}
+
+.hero {
+  --hero-title-size: 40px;
+  --hero-title-tracking: 0.5px;
+  --hero-overlay: var(--overlay-hero);
+  --hero-overlay-radial: var(--overlay-hero-radial);
+
+  position: relative;
+  height: var(--hero-height);
+  overflow: hidden;
+  color: var(--text-on-image);
+  background-color: var(--bg-footer-bottom);
+  background-image: url("../images/hero-bg.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Darken the photo so white text remains legible. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero::before {
+  background: var(--hero-overlay);
+}
+
+.hero::after {
+  background: var(--hero-overlay-radial);
+}
+
+.hero__title,
+.hero__subtitle {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--text-on-image);
+  transform: translateX(-50%);
+}
+
+.hero__title {
+  top: 337px;
+  font-family: var(--font-heading);
+  font-size: var(--hero-title-size);
+  font-weight: 700;
+  line-height: 30.03px;
+  letter-spacing: var(--hero-title-tracking);
+}
+
+.hero__subtitle {
+  top: 398px;
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 38.45px;
+  letter-spacing: 1px;
+  opacity: 0.92;
+}
+
+.hero__scroll {
+  position: absolute;
+  top: 719px;
+  left: calc(50% - 20px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-on-image);
+  transition: opacity var(--transition-fast);
+}
+
+.hero__scroll:hover {
+  opacity: 0.7;
+}
+
+/* Hidden until someone selects Reserve in the navbar. */
+.quick-reserve {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr auto;
+  align-items: end;
+  gap: 12px 12px;
+  width: min(820px, calc(100% - 48px));
+  padding: 44px 16px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    visibility 0s linear var(--transition-base);
+}
+
+.quick-reserve.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.quick-reserve__title {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: var(--font-nav);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--text-heading);
+}
+
+.quick-reserve__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-secondary);
+}
+
+.quick-reserve__close:hover {
+  color: var(--accent-primary);
+}
+
+.quick-reserve__field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.quick-reserve__field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.quick-reserve__submit {
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-primary);
+  color: var(--btn-hero-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: filter var(--transition-fast);
+}
+
+.quick-reserve__submit:hover {
+  filter: brightness(1.08);
+}
+
+/* Tablet and mobile layout. */
+@media (max-width: 999px) {
+  .hero {
+    --hero-title-size: 32px;
+    --hero-title-tracking: 0.5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: auto;
+    min-height: 560px;
+    padding: 140px 24px 96px;
+    text-align: center;
+  }
+
+  .hero__title,
+  .hero__subtitle {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    transform: none;
+  }
+
+  .hero__title {
+    line-height: 1.25;
+  }
+
+  .hero__subtitle {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .hero__scroll {
+    top: auto;
+    bottom: 24px;
+  }
+
+  .quick-reserve {
+    top: 84px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(560px, calc(100% - 32px));
+  }
+
+  .quick-reserve__submit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    --hero-title-size: 26px;
+  }
+
+  .hero__subtitle {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .quick-reserve {
+    grid-template-columns: 1fr;
+  }
+}
