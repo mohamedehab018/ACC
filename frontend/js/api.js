@@ -76,6 +76,27 @@
       }
       return request('/api/menu/' + encodeURIComponent(id));
     },
+    createMenuItem: function (item) {
+      if (!item || typeof item !== 'object') {
+        return Promise.reject(new Error('Menu item details are required.'));
+      }
+      return request('/api/menu', { method: 'POST', body: item });
+    },
+    updateMenuItem: function (id, item) {
+      if (id === undefined || id === null || id === '') {
+        return Promise.reject(new Error('A menu item ID is required.'));
+      }
+      if (!item || typeof item !== 'object') {
+        return Promise.reject(new Error('Menu item details are required.'));
+      }
+      return request('/api/menu/' + encodeURIComponent(id), { method: 'PUT', body: item });
+    },
+    deleteMenuItem: function (id) {
+      if (id === undefined || id === null || id === '') {
+        return Promise.reject(new Error('A menu item ID is required.'));
+      }
+      return request('/api/menu/' + encodeURIComponent(id), { method: 'DELETE' });
+    },
     createReservation: function (reservation) {
       if (!reservation || typeof reservation !== 'object') {
         return Promise.reject(new Error('Reservation details are required.'));

@@ -1,3 +1,4 @@
+const dns = require('dns');
 const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
@@ -180,12 +181,25 @@ app.use(express.static(frontendPath));
 app.use((req, res) => res.status(404).json({ error: 'Route not found.' }));
 app.use((error, req, res, next) => sendValidationError(error, res));
 
+async function connectDatabase(uri) {
+  try {
+    await mongoose.connect(uri);
+  } catch (error) {
+    if (uri.startsWith('mongodb+srv://') && /querySrv\s+E(CONNREFUSED|SERVFAIL|TIMEOUT)/i.test(error.message)) {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+      await mongoose.connect(uri);
+      return;
+    }
+    throw error;
+  }
+}
+
 async function startServer() {
   if (!process.env.MONGODB_URI) {
     throw new Error('MONGODB_URI is missing. Add it to backend/.env.');
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await connectDatabase(process.env.MONGODB_URI);
   const port = Number(process.env.PORT) || 3000;
   const server = app.listen(port, () => {
     console.log(`ACC server listening at http://localhost:${port}`);

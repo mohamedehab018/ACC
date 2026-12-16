@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const dns = require('dns');
 const mongoose = require('mongoose');
 const MenuItem = require('./models/MenuItem');
 const menuItems = require('./data');
@@ -14,7 +15,16 @@ async function seed() {
       throw new Error(`Expected 24 menu items, found ${menuItems.length}.`);
     }
 
-    await mongoose.connect(process.env.MONGODB_URI);
+    try {
+      await mongoose.connect(process.env.MONGODB_URI);
+    } catch (connectError) {
+      if (process.env.MONGODB_URI.startsWith('mongodb+srv://') && /querySrv\s+E(CONNREFUSED|SERVFAIL|TIMEOUT)/i.test(connectError.message)) {
+        dns.setServers(['8.8.8.8', '1.1.1.1']);
+        await mongoose.connect(process.env.MONGODB_URI);
+      } else {
+        throw connectError;
+      }
+    }
     await MenuItem.deleteMany({});
     const insertedItems = await MenuItem.insertMany(menuItems);
 
