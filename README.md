@@ -21,15 +21,16 @@ The project is built as a university Web Programming Phase 2 application with a 
 
 Replace the placeholders with the team's names, university IDs, and verified contributions before submission.
 
-| Member Name | University ID |
-| --- | --- |
-| Mohamed Ehab Abdelhamid | 2403246085 |
-| Youssef Ahmed Farouk Taha Shawon | 2402248298 |
-| Mohamed Emad Youssef | 2403241727 |
-| Nour El-Din Tarek Mamdouh | 2403247191 |
-| Jana Mohamed Gomaa | 2403245618 |
-| Malak Hamdy Farag Mohamed | 2406254555 |
-| Mahmoud Ahmed Salem | 2403243324 |
+| Member Name                      | University ID |
+| -------------------------------- | ------------- |
+| Mohamed Ehab Abdelhamid          | 2403246085    |
+| Youssef Ahmed Farouk Taha Shawon | 2402248298    |
+| Mohamed Emad Youssef             | 2403241727    |
+| Nour El-Din Tarek Mamdouh        | 2403247191    |
+| Jana Mohamed Gomaa               | 2403245618    |
+| Malak Hamdy Farag Mohamed        | 2406254555    |
+| Mahmoud Ahmed Salem              | 2403243324    |
+
 ## Technology Stack
 
 - HTML5
@@ -199,21 +200,49 @@ The API returns JSON. Invalid request data and invalid ObjectIds return `400`; a
 
 ## Screenshots
 
-The repository archive does not contain a screenshot directory. Add reviewed screenshots under `docs/screenshots/` and replace the placeholders below. The separate screenshot bundle includes pages that may show personal account details; redact those details before adding screenshots to a public repository.
+### Screenshot 1
 
-![Home page screenshot placeholder — add a reviewed screenshot at docs/screenshots/home.png](docs/screenshots/home.png)
+![Screenshot 1](screenshots/ScreenShots/Screenshot%202026-12-16%20204241.png)
 
-![Menu page screenshot placeholder — add a reviewed screenshot at docs/screenshots/menu.png](docs/screenshots/menu.png)
+### Screenshot 2
 
-![Reservation page screenshot placeholder — add a reviewed screenshot at docs/screenshots/reservation.png](docs/screenshots/reservation.png)
+![Screenshot 2](screenshots/ScreenShots/Screenshot%202026-12-16%20204302.png)
 
-![Login and registration screenshot placeholder — add reviewed screenshots at docs/screenshots/login.png and docs/screenshots/register.png](docs/screenshots/login-register.png)
+### Screenshot 3
 
-![My Bookings screenshot placeholder — add a redacted screenshot at docs/screenshots/bookings.png](docs/screenshots/bookings.png)
+![Screenshot 3](screenshots/ScreenShots/Screenshot%202026-12-16%20204310.png)
 
-![Manage Menu screenshot placeholder — add a reviewed screenshot at docs/screenshots/manage-menu.png](docs/screenshots/manage-menu.png)
+### Screenshot 4
 
-![Light and Dark theme screenshots placeholder — add reviewed screenshots at docs/screenshots/themes.png](docs/screenshots/themes.png)
+![Screenshot 4](screenshots/ScreenShots/Screenshot%202026-12-16%20204327.png)
+
+### Screenshot 5
+
+![Screenshot 5](screenshots/ScreenShots/Screenshot%202026-12-16%20204344.png)
+
+### Screenshot 6
+
+![Screenshot 6](screenshots/ScreenShots/Screenshot%202026-12-16%20204355.png)
+
+### Screenshot 7
+
+![Screenshot 7](screenshots/ScreenShots/Screenshot%202026-12-16%20204402.png)
+
+### Screenshot 8
+
+![Screenshot 8](screenshots/ScreenShots/Screenshot%202026-12-16%20204408.png)
+
+### Screenshot 9
+
+![Screenshot 9](screenshots/ScreenShots/Screenshot%202026-12-16%20204414.png)
+
+### Screenshot 10
+
+![Screenshot 10](screenshots/ScreenShots/Screenshot%202026-12-16%20204518.png)
+
+### Screenshot 11
+
+![Screenshot 11](screenshots/ScreenShots/Screenshot%202026-12-16%20204542.png)
 
 ## Security and Environment Variables
 
@@ -227,5 +256,3 @@ The repository archive does not contain a screenshot directory. Add reviewed scr
 ## License
 
 No license has been specified in this repository. All rights are reserved by default unless the project owners choose and add a license.
-
-
