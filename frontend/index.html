@@ -85,11 +85,8 @@
       <section class="menu-highlights" id="menu-highlights" aria-labelledby="menu-highlights-title">
         <div class="container">
           <h2 class="sr-only" id="menu-highlights-title">A few favorites from the ACC menu</h2>
-          <div class="highlight-grid">
-            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Cappuccino"><img src="images/menu/coffee/cappuccino.jpeg" alt="Cappuccino topped with a soft layer of milk foam" loading="lazy" /><div><p>Coffee</p><h3>Cappuccino</h3></div></a>
-            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Mocha"><img src="images/menu/coffee/mocha-coffee-class.jpeg" alt="A freshly prepared mocha coffee" loading="lazy" /><div><p>Coffee</p><h3>Mocha</h3></div></a>
-            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Butter Croissant"><img src="images/menu/pastries/butter-croissant.jpeg" alt="Golden butter croissant" loading="lazy" /><div><p>Freshly baked</p><h3>Butter Croissant</h3></div></a>
-            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Tiramisu"><img src="images/menu/desserts/tiramisu.jpeg" alt="Tiramisu dessert dusted with cocoa" loading="lazy" /><div><p>Dessert</p><h3>Tiramisu</h3></div></a>
+          <div class="highlight-grid" data-featured-menu aria-live="polite" aria-busy="true">
+            <p class="highlight-state" role="status">Loading featured dishes…</p>
           </div>
         </div>
       </section>

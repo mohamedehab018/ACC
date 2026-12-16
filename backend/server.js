@@ -50,7 +50,7 @@ function requireObjectBody(req, res, next) {
 app.get('/api/menu', async (req, res) => {
   try {
     const filter = {};
-    const { category, available, search, name, q } = req.query;
+    const { category, available, featured, search, name, q } = req.query;
 
     if (category !== undefined) {
       if (!categories.includes(category)) {
@@ -65,6 +65,13 @@ app.get('/api/menu', async (req, res) => {
         return res.status(400).json({ error: 'Availability must be true or false.' });
       }
       filter.isAvailable = availability === 'true';
+    }
+
+    if (featured !== undefined) {
+      if (featured !== 'true' && featured !== 'false') {
+        return res.status(400).json({ error: 'Featured must be true or false.' });
+      }
+      filter.isFeatured = featured === 'true';
     }
 
     const term = search ?? name ?? q;

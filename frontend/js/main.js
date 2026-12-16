@@ -213,11 +213,61 @@
     window.addEventListener('scroll', updateScrolled, { passive: true });
   }
 
+  function initFeaturedMenu() {
+    var grid = document.querySelector('[data-featured-menu]');
+    if (!grid) return;
+
+    function escapeHTML(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+      });
+    }
+
+    function renderItems(items) {
+      if (!items.length) {
+        grid.innerHTML = '<p class="highlight-state" role="status">No featured dishes are available right now.</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map(function (item) {
+        var name = escapeHTML(item.name || 'Menu item');
+        var category = escapeHTML(item.category || 'Menu');
+        var image = escapeHTML(item.image || '');
+        return '<a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: ' + name + '">' +
+          (image ? '<img src="' + image + '" alt="' + name + '" loading="lazy" />' : '<span class="highlight-card__placeholder" aria-hidden="true">ACC</span>') +
+          '<div><p>' + category + '</p><h3>' + name + '</h3></div></a>';
+      }).join('');
+    }
+
+    function showError() {
+      grid.innerHTML = '<div class="highlight-state" role="alert"><p>Featured dishes could not be loaded.</p><button class="highlight-retry" type="button">Try again</button></div>';
+      grid.querySelector('button').addEventListener('click', loadItems);
+    }
+
+    async function loadItems() {
+      grid.setAttribute('aria-busy', 'true');
+      grid.innerHTML = '<p class="highlight-state" role="status">Loading featured dishes…</p>';
+      try {
+        if (!window.ACCApi) throw new Error('The menu service is unavailable.');
+        var items = await window.ACCApi.getMenu({ featured: true, available: true });
+        if (!Array.isArray(items)) throw new Error('Unexpected menu response.');
+        renderItems(items);
+      } catch (_error) {
+        showError();
+      } finally {
+        grid.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    loadItems();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMobileMenu();
     initActiveNav();
     initSmoothScroll();
     initScrollReveal();
     initNavbarScroll();
+    initFeaturedMenu();
   });
 })();
