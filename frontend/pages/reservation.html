@@ -35,7 +35,7 @@
         <form class="reservation-form" data-reservation-form>
           <div class="reservation-form__row">
             <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="80" placeholder="Name" /></label>
-            <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="24" placeholder="Phone number" /></label>
+            <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="24" pattern="[+0-9() .-]{7,24}" title="Use 7–24 digits, spaces, or + ( ) . -" placeholder="Phone number" /></label>
           </div>
           <label><span>Email address</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" /></label>
           <div class="reservation-form__row reservation-form__row--three">

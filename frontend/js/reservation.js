@@ -52,6 +52,7 @@
       const date = new Date(`${reservation.date}T00:00:00`);
       const dateText = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(date);
       summary.textContent = `${dateText} at ${reservation.time} · ${reservation.guests} ${reservation.guests === 1 ? 'guest' : 'guests'}. Your table request was saved for ${reservation.email}.`;
+      form.reset();
       form.hidden = true;
       if (message) message.hidden = true;
       result.hidden = false;

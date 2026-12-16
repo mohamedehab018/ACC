@@ -118,6 +118,7 @@
   if (bookingsPage) {
     const guestPanel = bookingsPage.querySelector('[data-bookings-guest]');
     const list = bookingsPage.querySelector('[data-booking-list]');
+    const loadingPanel = bookingsPage.querySelector('[data-bookings-loading]');
     const emptyPanel = bookingsPage.querySelector('[data-bookings-empty]');
     const errorPanel = bookingsPage.querySelector('[data-bookings-error]');
     const welcome = bookingsPage.querySelector('[data-bookings-welcome]');
@@ -138,6 +139,7 @@
       if (!currentUser?.email) {
         guestPanel.hidden = false;
         emptyPanel.hidden = true;
+        if (loadingPanel) loadingPanel.hidden = true;
         if (errorPanel) errorPanel.hidden = true;
         if (logoutButton) logoutButton.hidden = true;
         return;
@@ -148,6 +150,7 @@
 
       if (loading) return;
       loading = true;
+      if (loadingPanel) loadingPanel.hidden = false;
       emptyPanel.hidden = true;
       if (errorPanel) errorPanel.hidden = true;
 
@@ -156,6 +159,7 @@
         const records = await window.ACCApi.getReservations({ email: currentUser.email });
         if (!Array.isArray(records)) throw new Error('The server returned an invalid booking list.');
         loading = false;
+        if (loadingPanel) loadingPanel.hidden = true;
         emptyPanel.hidden = records.length > 0;
 
         records.forEach((booking) => {
@@ -223,6 +227,7 @@
         });
       } catch (error) {
         loading = false;
+        if (loadingPanel) loadingPanel.hidden = true;
         if (errorPanel) {
           errorPanel.textContent = error.message || 'Your bookings could not be loaded. Try again.';
           errorPanel.hidden = false;
