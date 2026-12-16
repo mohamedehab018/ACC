@@ -30,7 +30,7 @@
       : '<span class="menu-item__placeholder" aria-hidden="true">ACC</span>';
 
     return `
-      <a class="menu-item" href="menu-item.html?id=${encodeURIComponent(item._id)}">
+      <article class="menu-item">
         <div class="menu-item__media">${image}</div>
         <div class="menu-item__body">
           <div class="menu-item__top">
@@ -40,7 +40,7 @@
           </div>
           <p>${escapeHTML(item.description)}</p>
         </div>
-      </a>`;
+      </article>`;
   }
 
   function showEmpty(title, description, buttonText, action) {
