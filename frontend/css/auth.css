@@ -27,6 +27,7 @@
 .bookings-heading .eyebrow { margin-bottom: 8px; }
 .bookings-heading h1 { font-size: clamp(36px, 4vw, 48px); }
 .bookings-heading p:not(.eyebrow) { margin-top: 8px; color: var(--text-secondary); }
+.bookings-error { margin-bottom: 18px; color: var(--color-error); font-size: 14px; }
 .logout-button { padding: 10px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 13px; }
 .logout-button:hover { border-color: var(--accent-primary); }
 .booking-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

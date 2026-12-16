@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/navbar.css" />
   <link rel="stylesheet" href="../css/auth.css" />
   <script src="../js/theme.js"></script>
+  <script src="../js/api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
 </head>
@@ -17,6 +18,7 @@
   <main class="bookings-page container" data-bookings-page>
     <div class="bookings-heading"><div><p class="eyebrow">Your account</p><h1>My bookings</h1><p data-bookings-welcome></p></div><button class="logout-button" type="button" data-logout hidden>Log out</button></div>
     <div class="bookings-guest" data-bookings-guest hidden><h2>Log in to see your bookings.</h2><p>Reservations made with the same email will appear here.</p><a class="auth-submit" href="login.html">Log in</a><a class="bookings-signup" href="register.html">Create an account</a></div>
+    <p class="bookings-error" data-bookings-error role="alert" aria-live="polite" hidden></p>
     <div class="booking-list" data-booking-list aria-live="polite"></div>
     <div class="bookings-empty" data-bookings-empty hidden><h2>No table requests yet.</h2><p>When you make a reservation with this email, it will show up here.</p><a class="auth-submit" href="reservation.html">Reserve a table</a></div>
   </main>

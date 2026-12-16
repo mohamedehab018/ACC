@@ -1,7 +1,6 @@
 (() => {
   const USERS_KEY = 'accUsers';
   const SESSION_KEY = 'accCurrentUser';
-  const BOOKINGS_KEY = 'accBookings';
 
   const readList = (key) => {
     try {
@@ -120,16 +119,26 @@
     const guestPanel = bookingsPage.querySelector('[data-bookings-guest]');
     const list = bookingsPage.querySelector('[data-booking-list]');
     const emptyPanel = bookingsPage.querySelector('[data-bookings-empty]');
+    const errorPanel = bookingsPage.querySelector('[data-bookings-error]');
     const welcome = bookingsPage.querySelector('[data-bookings-welcome]');
     const logoutButton = bookingsPage.querySelector('[data-logout]');
     let currentUser = readCurrentUser();
+    let loading = false;
 
-    const renderBookings = () => {
+    const formatBookingDate = (value) => {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? '—'
+        : new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(date);
+    };
+
+    const renderBookings = async () => {
       list.replaceChildren();
       currentUser = readCurrentUser();
       if (!currentUser?.email) {
         guestPanel.hidden = false;
         emptyPanel.hidden = true;
+        if (errorPanel) errorPanel.hidden = true;
         if (logoutButton) logoutButton.hidden = true;
         return;
       }
@@ -137,12 +146,19 @@
       if (logoutButton) logoutButton.hidden = false;
       if (welcome) welcome.textContent = `Signed in as ${currentUser.name || currentUser.email}.`;
 
-      const records = readList(BOOKINGS_KEY)
-        .filter((booking) => booking.email === currentUser.email)
-        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-      emptyPanel.hidden = records.length > 0;
+      if (loading) return;
+      loading = true;
+      emptyPanel.hidden = true;
+      if (errorPanel) errorPanel.hidden = true;
 
-      records.forEach((booking) => {
+      try {
+        if (!window.ACCApi) throw new Error('The booking service is unavailable. Refresh the page and try again.');
+        const records = await window.ACCApi.getReservations({ email: currentUser.email });
+        if (!Array.isArray(records)) throw new Error('The server returned an invalid booking list.');
+        loading = false;
+        emptyPanel.hidden = records.length > 0;
+
+        records.forEach((booking) => {
         const card = document.createElement('article');
         card.className = 'booking-card';
         const top = document.createElement('div');
@@ -152,13 +168,13 @@
         const status = document.createElement('span');
         status.className = 'booking-card__status';
         status.dataset.status = booking.status === 'cancelled' ? 'cancelled' : 'requested';
-        status.textContent = booking.status === 'cancelled' ? 'cancelled' : 'request saved';
+        status.textContent = booking.status === 'cancelled' ? 'cancelled' : booking.status === 'confirmed' ? 'confirmed' : 'request saved';
         top.append(heading, status);
 
         const details = document.createElement('dl');
         details.className = 'booking-card__details';
         const values = [
-          ['Date', booking.date ? new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date(`${booking.date}T00:00:00`)) : '—'],
+          ['Date', booking.date ? formatBookingDate(booking.date) : '—'],
           ['Time', booking.time || '—'],
           ['Guests', String(booking.guests || '—')],
           ['Name', booking.name || '—']
@@ -188,14 +204,30 @@
           cancel.textContent = 'Cancel request';
           cancel.addEventListener('click', () => {
             if (!window.confirm('Cancel this table request?')) return;
-            const updated = readList(BOOKINGS_KEY).map((item) => item.id === booking.id ? { ...item, status: 'cancelled' } : item);
-            localStorage.setItem(BOOKINGS_KEY, JSON.stringify(updated));
-            renderBookings();
+            cancel.disabled = true;
+            cancel.textContent = 'Cancelling…';
+            window.ACCApi.cancelReservation(booking._id)
+              .then(() => renderBookings())
+              .catch((error) => {
+                if (errorPanel) {
+                  errorPanel.textContent = error.message || 'The reservation could not be cancelled. Try again.';
+                  errorPanel.hidden = false;
+                }
+                cancel.disabled = false;
+                cancel.textContent = 'Cancel request';
+              });
           });
           card.append(cancel);
         }
         list.append(card);
-      });
+        });
+      } catch (error) {
+        loading = false;
+        if (errorPanel) {
+          errorPanel.textContent = error.message || 'Your bookings could not be loaded. Try again.';
+          errorPanel.hidden = false;
+        }
+      }
     };
 
     document.querySelector('[data-logout]')?.addEventListener('click', () => {

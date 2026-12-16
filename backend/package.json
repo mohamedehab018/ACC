@@ -1,0 +1,25 @@
+{
+  "name": "acc-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend setup for Alex Coffee Corner",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "seed": "node seed.js",
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

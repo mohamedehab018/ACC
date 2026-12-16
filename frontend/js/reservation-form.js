@@ -7,6 +7,7 @@
   var closeBtn = form.querySelector('[data-quick-reserve-close]');
   var dateInput = form.querySelector('[data-reservation-date]');
   var guestInput = form.querySelector('[name="guests"]');
+  var timeInput = form.querySelector('[name="time"]');
 
   function localDateString(date) {
     var year = date.getFullYear();
@@ -76,16 +77,19 @@
 
     if (guestInput) {
       guestInput.setCustomValidity(
-        Number(guestInput.value) < 1 ? 'Enter at least one guest.' : ''
+        Number(guestInput.value) < 1 || Number(guestInput.value) > 20
+          ? 'Enter between 1 and 20 guests.' : ''
       );
     }
+
+    if (timeInput) timeInput.setCustomValidity('');
 
     if (!form.reportValidity()) {
       event.preventDefault();
     }
   });
 
-  [dateInput, guestInput].forEach(function (input) {
+  [dateInput, guestInput, timeInput].forEach(function (input) {
     if (!input) return;
     input.addEventListener('input', function () {
       input.setCustomValidity('');
