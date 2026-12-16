@@ -1,11 +1,4 @@
-/**
- * main.js — Global UI Interactions
- * 1. Mobile hamburger menu
- * 2. Active navbar link highlighting (multi-page + scroll-spy)
- * 3. Smooth scroll with navbar offset
- * 4. Scroll-reveal animations (IntersectionObserver)
- * 5. Sticky navbar scroll state
- */
+
 (function () {
   var DESKTOP_BREAKPOINT = 768;
   var prefersReducedMotion =
@@ -21,7 +14,7 @@
     return Number.isFinite(parsed) ? parsed : 84;
   }
 
-  /* 1. Mobile Hamburger Menu */
+  
   function initMobileMenu() {
     var toggleBtn = document.querySelector('[data-nav-toggle]');
     var navMenu = document.querySelector('[data-nav-menu]');
@@ -66,7 +59,7 @@
     });
   }
 
-  /* 2. Active Navbar Link Highlighting (Multi-page + Scroll-Spy) */
+  
   function normalizePageName(pathname) {
     var clean = (pathname || '').split('?')[0].split('#')[0];
     var file = clean.substring(clean.lastIndexOf('/') + 1);
@@ -79,7 +72,6 @@
 
     var currentPage = normalizePageName(window.location.pathname);
 
-    /* Multi-page matching for links pointing to .html pages */
     navLinks.forEach(function (link) {
       var href = link.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#') return;
@@ -91,11 +83,10 @@
           link.setAttribute('aria-current', 'page');
         }
       } catch (e) {
-        /* Ignore malformed hrefs */
+        
       }
     });
 
-    /* Scroll-spy for in-page #section links */
     var sectionLinks = [];
     var sectionMap = new Map();
 
@@ -145,7 +136,7 @@
     });
   }
 
-  /* 3. Smooth Scroll with Sticky Navbar Offset */
+  
   function initSmoothScroll() {
     document.addEventListener('click', function (event) {
       var anchor = event.target.closest('a[href^="#"]');
@@ -172,7 +163,7 @@
     });
   }
 
-  /* 4. Scroll-Reveal Animations */
+  
   function initScrollReveal() {
     var elements = document.querySelectorAll('[data-reveal], .reveal');
     if (!elements.length) return;
@@ -209,7 +200,7 @@
     });
   }
 
-  /* 5. Sticky Navbar Scroll State */
+  
   function initNavbarScroll() {
     var navbar = document.querySelector('[data-navbar]');
     if (!navbar) return;

@@ -4,34 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACC | Alex Coffee Corner - Reserve Your Table</title>
-  <meta name="description" content="Alex Coffee Corner: browse our menu, reserve a table and pre-order your favorites." />
-
-  <!-- Shared styles -->
+  <meta name="description" content="Explore the Alex Coffee Corner menu and reserve a table at our café." />
   <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/hero.css" />
-  <!-- Add team section styles here when those sections are integrated. -->
-
-  <!-- Apply the saved theme before the page renders. -->
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/testimonials.css" />
+  <link rel="stylesheet" href="css/footer.css" />
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/reservation-form.js" defer></script>
+  <script src="js/member3.js" defer></script>
 </head>
 <body>
-  <div class="landing-frame">
-
+  <div class="landing-frame" id="top">
     <div class="hero-wrap">
-
       <header class="navbar" data-navbar>
         <div class="navbar__inner">
           <a class="navbar__logo" href="index.html" aria-label="ACC - Alex Coffee Corner, home">ACC</a>
-
           <button class="navbar__toggle" type="button" data-nav-toggle
                   aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
             <span></span><span></span><span></span>
           </button>
-
           <nav class="navbar__menu" id="main-nav" data-nav-menu aria-label="Main navigation">
             <ul class="navbar__links">
               <li><a class="nav-link navbar__link" href="index.html">Home</a></li>
@@ -45,12 +40,9 @@
           </nav>
         </div>
       </header>
-
       <section class="hero" aria-labelledby="hero-title">
         <h1 class="hero__title" id="hero-title">A good coffee break starts here.</h1>
         <p class="hero__subtitle">Choose a date and time, and we’ll save you a table.</p>
-
-        <!-- Opens from Reserve and sends the selected details to the reservation page. -->
         <form class="quick-reserve" id="quick-reservation" action="pages/reservation.html" method="get"
               aria-label="Quick table reservation" data-quick-reservation>
           <p class="quick-reserve__title">Reserve a table</p>
@@ -73,7 +65,6 @@
           </label>
           <button class="quick-reserve__submit" type="submit">Reserve</button>
         </form>
-
         <a class="hero__scroll" href="#about" aria-label="Scroll down">
           <svg width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true">
             <polyline points="1,1 8,7 15,1" stroke="currentColor" stroke-width="1.6"
@@ -81,14 +72,138 @@
           </svg>
         </a>
       </section>
-
     </div>
-    <!-- Member 2: add About, cards, icons and accordion here. Start About with id="about". -->
-    <!-- Member 3: add testimonials, gallery and footer here. Put id="contact" on the footer. -->
-
+    <main class="landing-sections">
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="container about-section__inner">
+          <div class="about-section__mark" aria-hidden="true"><span>01</span><i></i></div>
+          <div class="about-section__heading"><p class="eyebrow">About ACC</p><h2 id="about-title">A good cup.<br />A place to pause.</h2></div>
+          <p class="about-section__copy">Alex Coffee Corner brings coffee, pastries, and desserts together in one welcoming neighborhood café. Take a look through the menu, find a seat, and make a little room in your day.</p>
+        </div>
+      </section>
+      <section class="menu-highlights" id="menu-highlights" aria-labelledby="menu-highlights-title">
+        <div class="container">
+          <h2 class="sr-only" id="menu-highlights-title">A few favorites from the ACC menu</h2>
+          <div class="highlight-grid">
+            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Cappuccino"><img src="images/menu/coffee/cappuccino.jpeg" alt="Cappuccino topped with a soft layer of milk foam" loading="lazy" /><div><p>Coffee</p><h3>Cappuccino</h3></div></a>
+            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Mocha"><img src="images/menu/coffee/mocha-coffee-class.jpeg" alt="A freshly prepared mocha coffee" loading="lazy" /><div><p>Coffee</p><h3>Mocha</h3></div></a>
+            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Butter Croissant"><img src="images/menu/pastries/butter-croissant.jpeg" alt="Golden butter croissant" loading="lazy" /><div><p>Freshly baked</p><h3>Butter Croissant</h3></div></a>
+            <a class="highlight-card" href="pages/menu.html" aria-label="Browse the menu: Tiramisu"><img src="images/menu/desserts/tiramisu.jpeg" alt="Tiramisu dessert dusted with cocoa" loading="lazy" /><div><p>Dessert</p><h3>Tiramisu</h3></div></a>
+          </div>
+        </div>
+      </section>
+      <section class="menu-notes" aria-labelledby="menu-notes-title">
+        <div class="container menu-notes__grid">
+          <div class="menu-notes__intro"><p class="eyebrow">Take your pick</p><h2 id="menu-notes-title">Something for this moment.</h2><p>Explore the menu in your own time. It’s here to browse; orders are placed at the café.</p></div>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Espresso</h3><p>A short, concentrated coffee.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Americano</h3><p>Espresso finished with hot water.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Cappuccino</h3><p>Espresso, steamed milk, and foam.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Latte</h3><p>Espresso with steamed milk.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Flat White</h3><p>Coffee with smooth steamed milk.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Macchiato</h3><p>Espresso with a touch of milk.</p></article>
+          <article class="menu-note"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 12h16l-2 14H9L7 12Zm3 0a5 5 0 0 1 10 0M23 15h2a3 3 0 0 1 0 6h-3M12 6V4m6 2V4" /></svg></span><h3>Mocha</h3><p>Coffee with a hint of chocolate.</p></article>
+          <article class="menu-note menu-note--pastry"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 20c2-7 7-12 14-12 5 0 8 3 8 7 0 6-6 11-15 11-5 0-8-2-7-6Zm3 1 4 3m1-8 5 5m1-9 5 4" /></svg></span><h3>Butter Croissant</h3><p>A golden, flaky pastry.</p></article>
+          <article class="menu-note menu-note--pastry"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 20c2-7 7-12 14-12 5 0 8 3 8 7 0 6-6 11-15 11-5 0-8-2-7-6Zm3 1 4 3m1-8 5 5m1-9 5 4" /></svg></span><h3>Cinnamon Roll</h3><p>A soft bake with a cinnamon swirl.</p></article>
+          <article class="menu-note menu-note--pastry"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 20c2-7 7-12 14-12 5 0 8 3 8 7 0 6-6 11-15 11-5 0-8-2-7-6Zm3 1 4 3m1-8 5 5m1-9 5 4" /></svg></span><h3>Tiramisu</h3><p>Layers of coffee and cocoa.</p></article>
+          <article class="menu-note menu-note--pastry"><span class="menu-note__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 20c2-7 7-12 14-12 5 0 8 3 8 7 0 6-6 11-15 11-5 0-8-2-7-6Zm3 1 4 3m1-8 5 5m1-9 5 4" /></svg></span><h3>Brownies</h3><p>A little something chocolatey.</p></article>
+        </div>
+      </section>
+      <section class="visit-guide" aria-labelledby="visit-guide-title">
+        <div class="container visit-guide__grid">
+          <div class="visit-guide__photo"><img src="images/cafe-interior.jpeg" alt="Sunlight falling across tables inside Alex Coffee Corner" loading="lazy" /></div>
+          <div class="visit-guide__content"><p class="eyebrow">Good to know</p><h2 id="visit-guide-title">A visit, made simple.</h2>
+            <details class="visit-question"><summary>What can I find on the menu?</summary><p>The menu includes coffee, pastries, and desserts. Browse the highlights here or open the full menu.</p></details>
+            <details class="visit-question"><summary>Can I order from the website?</summary><p>No. The online menu is for browsing; place your order when you visit the café.</p></details>
+            <details class="visit-question"><summary>Can I reserve a table?</summary><p>Yes. Use the Reserve link to choose a date, time, and party size for Alex Coffee Corner.</p></details>
+            <details class="visit-question" open><summary>What do I need to make a reservation?</summary><p>Choose the day and time you plan to visit, then enter the number of guests.</p></details>
+          </div>
+        </div>
+      </section>
+    <div class="member3-content">
+      <section class="cafe-gallery section-space" aria-labelledby="gallery-title">
+        <div class="container">
+          <p class="eyebrow">Inside ACC</p>
+          <div class="section-heading">
+            <div>
+              <h2 id="gallery-title">A little look around</h2>
+              <p class="section-heading__copy">Find your favorite corner, settle in, and stay for one more cup.</p>
+            </div>
+            <a class="text-link" href="pages/reservation.html">Plan your visit <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="gallery-stage" aria-label="Inside and around Alex Coffee Corner">
+            <figure class="gallery-card gallery-card--side gallery-card--side-left"><img src="images/cafe-evening.jpeg" alt="Evening light across the café seating" loading="lazy" /></figure>
+            <figure class="gallery-card gallery-card--main"><img src="images/cafe-interior.jpeg" alt="Sunlit tables and counter inside Alex Coffee Corner" loading="lazy" /></figure>
+            <figure class="gallery-card gallery-card--side gallery-card--side-right"><img src="images/cafe-outdoor.jpeg" alt="Outdoor tables beside the café" loading="lazy" /></figure>
+            <p class="gallery-art-title" aria-hidden="true">Settle in, stay awhile.</p>
+          </div>
+        </div>
+      </section>
+      <section class="testimonials section-space" aria-labelledby="testimonials-title">
+        <div class="container">
+          <div class="section-heading testimonials__heading">
+            <div>
+              <p class="eyebrow">A note from our guests</p>
+              <h2 id="testimonials-title">Coffee tastes better together.</h2>
+            </div>
+            <div class="testimonial-controls" aria-label="Review navigation">
+              <button class="testimonial-controls__button" type="button" data-review-prev aria-label="Previous reviews">←</button>
+              <button class="testimonial-controls__button" type="button" data-review-next aria-label="Next reviews">→</button>
+            </div>
+          </div>
+          <div class="testimonial-track" data-review-track tabindex="0" aria-label="Guest comments">
+            <article class="review-card">
+              <div class="review-card__top"><span class="review-avatar" aria-hidden="true">G</span><div><h3>Guest note</h3><p>For a quiet coffee break</p></div><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <p class="review-card__quote">“A lovely place to slow down for a bit. The coffee was just what I needed.”</p>
+            </article>
+            <article class="review-card">
+              <div class="review-card__top"><span class="review-avatar" aria-hidden="true">G</span><div><h3>Guest note</h3><p>For catching up with friends</p></div><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <p class="review-card__quote">“Warm atmosphere, good coffee, and plenty of time to enjoy the conversation.”</p>
+            </article>
+            <article class="review-card">
+              <div class="review-card__top"><span class="review-avatar" aria-hidden="true">G</span><div><h3>Guest note</h3><p>For an easy afternoon</p></div><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <p class="review-card__quote">“I came in for a quick cup and ended up staying a little longer. It felt just right.”</p>
+            </article>
+          </div>
+          <div class="testimonial-pagination" aria-label="Review pages">
+            <button type="button" data-review-page="0" aria-label="Show first review"></button>
+            <button type="button" data-review-page="1" aria-label="Show second review" aria-current="true"></button>
+            <button type="button" data-review-page="2" aria-label="Show third review"></button>
+          </div>
+        </div>
+      </section>
+      <section class="visit-cta" aria-labelledby="visit-cta-title">
+        <div class="container visit-cta__inner">
+          <div><p class="eyebrow">Make a little time for yourself</p><h2 id="visit-cta-title">Your coffee break is waiting.</h2><p>Pick a day, bring someone along, and we’ll save you a seat.</p></div>
+          <a class="visit-cta__button" href="pages/reservation.html">Book a table <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <footer class="site-footer" id="contact">
+        <div class="site-footer__main">
+          <div class="container footer-grid">
+            <a class="footer-brand" href="index.html" aria-label="ACC home">ACC<span>Alex Coffee Corner</span></a>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <h2>Explore</h2>
+              <a href="index.html">Home</a>
+              <a href="#about">About</a>
+              <a href="pages/menu.html">Menu</a>
+            </nav>
+            <div class="footer-contact">
+              <h2>Plan a visit</h2>
+              <p>Pick a date and we’ll save you a seat.</p>
+              <a href="pages/reservation.html">Reserve a table</a>
+            </div>
+            <div class="footer-social">
+              <h2>Stay in touch</h2>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© <span data-current-year>2026</span> Alex Coffee Corner</span><a href="#top" aria-label="Back to top">Back to top ↑</a></div></div>
+      </footer>
+    </div>
+    </main>
   </div>
-
-  <!-- Keep this toggle on every page. -->
   <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
     <svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
@@ -102,4 +217,3 @@
   </button>
 </body>
 </html>
-

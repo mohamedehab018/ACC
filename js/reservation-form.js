@@ -1,4 +1,4 @@
-/* Open the reservation popover and validate its details before submitting. */
+
 (function () {
   var form = document.querySelector('[data-quick-reservation]');
   if (!form) return;

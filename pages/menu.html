@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Alex Coffee Corner</title>
+  <meta name="description" content="Browse the Alex Coffee Corner menu: coffee, pastries and desserts." />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/menu.css" />
+  <script src="../js/theme.js"></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/menu.js" defer></script>
+</head>
+<body>
+  <header class="navbar navbar--solid" data-navbar>
+    <div class="navbar__inner">
+      <a class="navbar__logo" href="../index.html" aria-label="ACC home">ACC</a>
+      <button class="navbar__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+      <nav class="navbar__menu" id="main-nav" data-nav-menu aria-label="Main navigation">
+        <ul class="navbar__links"><li><a class="nav-link navbar__link" href="../index.html">Home</a></li><li><a class="nav-link navbar__link active" href="menu.html" aria-current="page">Menu</a></li><li><a class="nav-link navbar__link" href="reservation.html">Reserve</a></li><li><a class="nav-link navbar__link" href="../index.html#about">About</a></li><li><a class="nav-link navbar__link" href="../index.html#contact">Contact</a></li></ul>
+        <a class="navbar__cta" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main class="menu-page">
+    <section class="menu-intro container" aria-labelledby="menu-title">
+      <p class="eyebrow">Alex Coffee Corner</p>
+      <h1 id="menu-title">Our menu</h1>
+      <p class="menu-intro__text">Coffee made to order, pastries baked fresh each morning, and desserts for the slow part of the afternoon. Prices are in Egyptian pounds.</p>
+    </section>
+    <section class="menu-controls" aria-label="Filter the menu">
+      <div class="container menu-controls__inner">
+        <div class="categories" role="group" aria-label="Menu categories">
+          <button class="category-btn is-active" type="button" data-category="All" aria-pressed="true">All</button>
+          <button class="category-btn" type="button" data-category="Coffee" aria-pressed="false">Coffee</button>
+          <button class="category-btn" type="button" data-category="Pastries" aria-pressed="false">Pastries</button>
+          <button class="category-btn" type="button" data-category="Desserts" aria-pressed="false">Desserts</button>
+        </div>
+        <label class="menu-search">
+          <span class="sr-only">Search the menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" id="search" placeholder="Search by name or ingredient" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+    <section class="container menu-results" aria-labelledby="menu-title">
+      <div id="menu-grid" class="menu-grid"></div>
+      <p class="menu-note">Please tell us about any allergies when you order. This menu is for browsing only; order at the counter or reserve a table first.</p>
+    </section>
+  </main>
+  <footer class="inner-page-footer"><span>© <span data-current-year>2026</span> Alex Coffee Corner</span><a href="../index.html#contact">Contact</a></footer>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg><span class="sr-only" data-theme-label>Dark Mode</span></button>
+</body>
+</html>

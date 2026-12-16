@@ -1,8 +1,8 @@
-/* Shared resets, typography, layout and accessibility styles. */
 
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display+SC:wght@400&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap");
 
-/* Reset */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display+SC:wght@400&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap');
+
+
 *,
 *::before,
 *::after {
@@ -61,7 +61,7 @@ a {
   text-decoration: none;
 }
 
-/* Page typography */
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -98,7 +98,7 @@ h6 {
   text-transform: uppercase;
 }
 
-/* Containers */
+
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + var(--container-padding) * 2);
@@ -113,7 +113,7 @@ h6 {
   background-color: var(--bg-primary);
 }
 
-/* Accessibility */
+
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
@@ -131,15 +131,13 @@ h6 {
   border: 0;
 }
 
-/* Shared interactions */
+
 body.no-scroll {
   overflow: hidden;
 }
 
 .nav-link {
-  transition:
-    color var(--transition-fast),
-    opacity var(--transition-fast);
+  transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
 .nav-link.active {
@@ -147,7 +145,7 @@ body.no-scroll {
   font-weight: 600;
 }
 
-/* Scroll reveal */
+
 .reveal,
 [data-reveal] {
   opacity: 0;
@@ -164,7 +162,7 @@ body.no-scroll {
   transform: translateY(0);
 }
 
-/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -183,3 +181,5 @@ body.no-scroll {
     transition: none;
   }
 }
+
+

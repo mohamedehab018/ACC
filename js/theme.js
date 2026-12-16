@@ -1,7 +1,4 @@
-/**
- * theme.js — Zero-Flicker Light/Dark Theme Engine
- * Include synchronously in <head> (without defer/async) BEFORE body paints.
- */
+
 (function () {
   var STORAGE_KEY = 'theme';
   var VALID_THEMES = { light: true, dark: true };
@@ -19,7 +16,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch (e) {
-      /* Ignore storage restrictions (e.g. private browsing) */
+      
     }
   }
 
@@ -36,7 +33,6 @@
     return resolved;
   }
 
-  /* 1. Apply immediately before first paint (zero flicker) */
   var currentTheme = applyTheme(getStoredTheme() || getSystemTheme());
 
   function syncToggleButtons(theme) {
@@ -69,7 +65,7 @@
     return setTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
   }
 
-  /* Expose helper for teammate scripts */
+  
   window.ThemeManager = {
     getTheme: function () {
       return currentTheme;
@@ -78,7 +74,6 @@
     toggleTheme: toggleTheme
   };
 
-  /* 2. Wire up toggles and enable smooth transitions after DOM & first paint */
   document.addEventListener('DOMContentLoaded', function () {
     syncToggleButtons(currentTheme);
 
@@ -97,7 +92,6 @@
     }
   });
 
-  /* 3. Keep multiple open tabs synchronized */
   window.addEventListener('storage', function (event) {
     if (event.key !== STORAGE_KEY || !VALID_THEMES[event.newValue]) return;
     currentTheme = applyTheme(event.newValue);

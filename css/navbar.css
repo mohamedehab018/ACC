@@ -1,4 +1,4 @@
-/* Transparent landing navbar and solid version for internal pages. */
+
 
 .navbar {
   position: absolute;
@@ -18,7 +18,7 @@
   margin-inline: auto;
 }
 
-/* Divider under the desktop navbar. */
+
 .navbar__inner::after {
   content: "";
   position: absolute;
@@ -71,13 +71,13 @@
   opacity: 0.75;
 }
 
-/* Keep landing links consistent over the hero photo. */
+
 .navbar:not(.navbar--solid) .navbar__link.nav-link.active {
   color: inherit;
   font-weight: 400;
 }
 
-/* Keep the button width consistent for both labels. */
+
 .navbar__cta {
   display: inline-flex;
   min-width: 99px;
@@ -126,7 +126,7 @@
 .navbar__toggle.is-open span:nth-child(2) { opacity: 0; }
 .navbar__toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* Solid navbar for internal pages. */
+
 .navbar--solid {
   position: sticky;
   top: 0;
@@ -191,7 +191,7 @@
   background: var(--btn-primary-hover);
 }
 
-/* Mobile and tablet navigation. */
+
 @media (max-width: 999px) {
   .navbar {
     padding-top: 20px;
@@ -276,7 +276,7 @@
 
 }
 
-/* Shared floating theme toggle. */
+
 .theme-toggle {
   position: fixed;
   right: 24px;

@@ -1,0 +1,85 @@
+.site-footer__main {
+  min-height: 189px;
+  display: grid;
+  align-items: center;
+  padding-block: 32px;
+  background: var(--bg-footer-top);
+  color: var(--text-footer);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.1fr 0.8fr;
+  gap: 36px;
+}
+
+.footer-brand {
+  align-self: start;
+  font-family: var(--font-logo);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.footer-brand span {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-nav,
+.footer-contact,
+.footer-social { display: grid; align-content: start; gap: 11px; }
+
+.footer-grid h2 {
+  margin-bottom: 5px;
+  color: var(--text-footer);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-grid a:not(.footer-brand) {
+  width: fit-content;
+  color: var(--text-footer);
+  font-size: 14px;
+  transition: color var(--transition-fast);
+}
+
+.footer-grid a:not(.footer-brand):hover { color: var(--accent-primary); }
+.footer-social a span { color: var(--accent-primary); }
+
+.site-footer__bottom {
+  min-height: 87px;
+  display: grid;
+  align-items: center;
+  padding-block: 18px;
+  background: var(--bg-footer-bottom);
+  color: var(--text-footer-muted);
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.site-footer__bottom a { color: inherit; }
+.site-footer__bottom a:hover { color: var(--accent-primary); }
+
+@media (max-width: 760px) {
+  .site-footer__main { padding-block: 42px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .footer-brand { font-size: 34px; }
+}
+
+@media (max-width: 420px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-grid a:not(.footer-brand) { overflow-wrap: anywhere; font-size: 13px; }
+  .site-footer__bottom-inner { align-items: start; flex-direction: column; }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve a Table | Alex Coffee Corner</title>
+  <meta name="description" content="Choose a date and time to request a table at Alex Coffee Corner." />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/reservation.css" />
+  <script src="../js/theme.js"></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/reservation.js" defer></script>
+</head>
+<body>
+  <header class="navbar navbar--solid" data-navbar>
+    <div class="navbar__inner">
+      <a class="navbar__logo" href="../index.html" aria-label="ACC home">ACC</a>
+      <button class="navbar__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+      <nav class="navbar__menu" id="main-nav" data-nav-menu aria-label="Main navigation">
+        <ul class="navbar__links"><li><a class="nav-link navbar__link" href="../index.html">Home</a></li><li><a class="nav-link navbar__link" href="menu.html">Menu</a></li><li><a class="nav-link navbar__link active" href="reservation.html" aria-current="page">Reserve</a></li><li><a class="nav-link navbar__link" href="../index.html#about">About</a></li><li><a class="nav-link navbar__link" href="../index.html#contact">Contact</a></li></ul>
+        <a class="navbar__cta" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main class="reservation-page">
+    <section class="reservation-layout container" aria-labelledby="reservation-title">
+      <div class="reservation-photo"><img src="../images/cafe-interior.jpeg" alt="Sunlit seating inside Alex Coffee Corner" /><div class="reservation-photo__caption"><span class="eyebrow">Alex Coffee Corner</span><p>A good table makes a good coffee break.</p></div></div>
+      <div class="reservation-panel">
+        <p class="eyebrow">Your visit</p>
+        <h1 id="reservation-title">Reserve a table</h1>
+        <p class="reservation-intro">Choose a time that works for you and tell us who’s coming.</p>
+        <form class="reservation-form" data-reservation-form>
+          <div class="reservation-form__row">
+            <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="80" placeholder="Name" /></label>
+            <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="24" placeholder="Phone number" /></label>
+          </div>
+          <label><span>Email address</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" /></label>
+          <div class="reservation-form__row reservation-form__row--three">
+            <label><span>Date</span><input name="date" type="date" required data-booking-date /></label>
+            <label><span>Time</span><input name="time" type="time" required /></label>
+            <label><span>Guests</span><input name="guests" type="number" min="1" max="20" value="2" required /></label>
+          </div>
+          <label><span>Anything we should know? <small>Optional</small></span><textarea name="note" rows="3" maxlength="300" placeholder="A short note for the team"></textarea></label>
+          <button class="reservation-submit" type="submit">Request a table <span aria-hidden="true">↗</span></button>
+          <p class="form-message" data-reservation-error role="alert" hidden></p>
+        </form>
+        <section class="reservation-success" data-reservation-success aria-live="polite" hidden>
+          <span class="reservation-success__icon" aria-hidden="true">✓</span>
+          <p class="eyebrow">Request saved</p>
+          <h2>We’ve saved your table request.</h2>
+          <p data-reservation-summary></p>
+          <a class="reservation-secondary" href="bookings.html">View my bookings</a>
+          <button class="reservation-text-button" type="button" data-new-reservation>Make another request</button>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="inner-page-footer"><span>© <span data-current-year>2026</span> Alex Coffee Corner</span><a href="../index.html#contact">Contact</a></footer>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg><span class="sr-only" data-theme-label>Dark Mode</span></button>
+</body>
+</html>

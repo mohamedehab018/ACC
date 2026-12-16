@@ -1,15 +1,10 @@
-<!-- Copy this into internal pages. Keep .navbar--solid and the data attributes;
-     main.js uses them for the mobile menu. -->
-
 <header class="navbar navbar--solid" data-navbar>
   <div class="navbar__inner">
     <a class="navbar__logo" href="../index.html" aria-label="ACC - Alex Coffee Corner, home">ACC</a>
-
     <button class="navbar__toggle" type="button" data-nav-toggle
             aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
       <span></span><span></span><span></span>
     </button>
-
     <nav class="navbar__menu" id="main-nav" data-nav-menu aria-label="Main navigation">
       <ul class="navbar__links">
         <li><a class="nav-link navbar__link" href="../index.html">Home</a></li>
@@ -22,8 +17,6 @@
     </nav>
   </div>
 </header>
-
-<!-- Keep the shared theme toggle before </body>. -->
 <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
   <svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
@@ -35,4 +28,3 @@
   </svg>
   <span class="sr-only" data-theme-label>Dark Mode</span>
 </button>
-
